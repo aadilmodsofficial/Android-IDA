@@ -26,6 +26,9 @@ Open any `.so` library or Unity IL2CPP dump, browse functions and classes, read 
 - Automatic function discovery, symbols (with C++ demangling), strings, relocations, PLT stubs, xrefs
 - ELF info: header, sections, segments, dynamic table
 - Projects (`.aida`) grouped by **game and version**: the analysis, names and your place are saved, so reopening is instant
+- **Auto-save** every 30 seconds: reopen a library and continue exactly where you stopped
+- **Large libraries** open without running out of memory; very large ones open in parts so they always load
+- Every project has an **ID** (`L-…` for libraries, `U-…` for Unity dumps) with a copy button
 - Open **several versions** of a game and switch between them in one tap
 
 ### Views
@@ -41,19 +44,23 @@ Open any `.so` library or Unity IL2CPP dump, browse functions and classes, read 
 - **Sync views**: Functions, IDA View, Pseudocode and Hex View follow each other (each can be switched off)
 - **Find in function** (focus mode): search text like `+ 0x58` or bytes, with next / previous
 - Tap a word to highlight it everywhere (registers, variables, names); fast scrollbar on every list
+- Function sizes shown in hex (`size 0x1A4`)
+- Searchable **How to use** guide inside the workspace (tap **?**)
 
 ### Unity
 - **Unity dump viewer**: import an IL2CPP `dump.cs` or the game's DLLs
   - classes, structs, enums, interfaces, methods (RVA / offset / VA), fields (offsets), properties
   - fast search with regex and exact match, bookmarks, history, Back / Forward
   - compare versions: added / removed classes and methods, changed signatures and offsets
-- **Unity method names for `libil2cpp.so`**: link a dump.cs or dummy DLLs and functions are named like `PlayerControl::FixedUpdate`
+- **Unity method names for `libil2cpp.so`**: link a dump.cs or dummy DLLs and functions are named like `PlayerControl::FixedUpdate` in the IDA View, Pseudocode, Functions list, headers and xrefs
+  - a dump for the same game is linked automatically
 
 ### AI
 - **AI assistant** in the decompiler and the Unity viewer: ask in plain words, the AI searches the library or dump by itself
 - **Cloud AI** with your own API key: Gemini, OpenRouter, GLM, Qwen, Claude, DeepSeek, Kimi, OpenAI or a custom server; several keys per service and auto-switch when one hits its limit
 - **On-device AI**: `.task` / `.litertlm` models that run offline on your phone
 - **MCP server** *(VIP)*: let any MCP-compatible AI client or agent use Android IDA's tools over Wi-Fi, USB, the same phone or from anywhere, with an access token and tool permissions
+  - **Hide game name from AI**: the AI sees only the project ID and version
 - AI tools include call trees, instruction search, vtables / pointer tables and update-proof signatures to port addresses between versions
 
 See the [AI & MCP guide](https://app.aadilmods.com/aida/ai) for setup.
@@ -95,11 +102,11 @@ VIP is linked to one device. You can get it from the **VIP** tab in the app.
 
 ## Screenshots
 
-| IDA View | Pseudocode |
-|---|---|
-| ![IDA View](screenshots/ida-view.webp) | ![Pseudocode](screenshots/pseudocode.webp) |
-| **Hex View** | **Projects** |
-| ![Hex View](screenshots/hex-view.webp) | ![Projects](screenshots/projects.webp) |
+| Projects | IDA View | Pseudocode |
+|:---:|:---:|:---:|
+| <img src="screenshots/projects-list.webp" width="240" alt="Projects"> | <img src="screenshots/ida-view.webp" width="240" alt="IDA View"> | <img src="screenshots/pseudocode-view.webp" width="240" alt="Pseudocode"> |
+| **Unity dump viewer** | **AI & MCP settings** | |
+| <img src="screenshots/dump-viewer.webp" width="240" alt="Unity dump viewer"> | <img src="screenshots/mcp-settings.webp" width="240" alt="AI and MCP settings"> | |
 
 ---
 
